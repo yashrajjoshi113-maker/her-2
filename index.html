@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Gungun</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --pink:    #ff6eb4;
+  --pink-dim:#a0336e;
+  --lavender:#c084fc;
+  --soft:    #ffd6ec;
+  --bg:      #060410;
+  --bg2:     #0d0820;
+  --surface: rgba(18,8,35,0.88);
+  --text:    #f0e6ff;
+  --muted:   #8a6fa8;
+  --border:  rgba(255,110,180,0.2);
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:48px 20px;
+  font-family:'Rajdhani', sans-serif;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* soft scanlines — barely visible, just texture */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255,110,180,0.015) 0px,
+    rgba(255,110,180,0.015) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events:none;
+  z-index:999;
+}
+
+/* ambient background glow */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 25%, rgba(255,110,180,0.13) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 75%, rgba(192,132,252,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 35% 35% at 50% 50%, rgba(255,182,220,0.05) 0%, transparent 80%);
+  z-index:0;
+  animation: breathe 9s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from { opacity:.65; }
+  to   { opacity:1; }
+}
+
+/* floating hearts */
+.hearts { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.heart {
+  position:absolute;
+  font-size:1rem;
+  opacity:0;
+  animation: floatUp linear infinite;
+  filter: blur(0.5px);
+}
+@keyframes floatUp {
+  0%   { transform:translateY(0) scale(1);   opacity:0; }
+  10%  { opacity:.35; }
+  90%  { opacity:.2; }
+  100% { transform:translateY(-100vh) scale(0.6); opacity:0; }
+}
+
+/* — card — */
+.card {
+  position:relative; z-index:1;
+  max-width:760px; width:100%;
+  background: var(--surface);
+  backdrop-filter:blur(28px);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:60px 60px 52px;
+  box-shadow:
+    0 0 0 1px rgba(255,110,180,0.07),
+    0 0 80px rgba(255,110,180,0.1),
+    0 0 140px rgba(192,132,252,0.07),
+    0 40px 100px rgba(0,0,0,0.75),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  animation: appear 1.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes appear {
+  from { opacity:0; transform:translateY(50px) scale(0.96); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* corner brackets — pink */
+.bracket { position:absolute; width:28px; height:28px; }
+.bracket--tl { top:-1px; left:-1px;   border-top:2px solid var(--pink); border-left:2px solid var(--pink); }
+.bracket--tr { top:-1px; right:-1px;  border-top:2px solid var(--pink); border-right:2px solid var(--pink); }
+.bracket--bl { bottom:-1px; left:-1px; border-bottom:2px solid var(--pink); border-left:2px solid var(--pink); }
+.bracket--br { bottom:-1px; right:-1px;border-bottom:2px solid var(--pink); border-right:2px solid var(--pink); }
+
+/* — header — */
+.header { text-align:center; margin-bottom:48px; }
+
+.sys-line {
+  font-family:'Share Tech Mono', monospace;
+  font-size:.62rem;
+  letter-spacing:.22em;
+  color:var(--pink);
+  opacity:.75;
+  margin-bottom:22px;
+  animation: softPulse 4s ease-in-out infinite;
+}
+@keyframes softPulse {
+  0%,100% { opacity:.75; }
+  50%     { opacity:.45; }
+}
+
+h1 {
+  font-family:'Orbitron', monospace;
+  font-size:clamp(2.2rem,5.5vw,3.5rem);
+  font-weight:900;
+  letter-spacing:.04em;
+  line-height:1;
+  margin-bottom:16px;
+  background: linear-gradient(135deg, #fff 10%, #ffb3d9 45%, var(--lavender) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  filter: drop-shadow(0 0 18px rgba(255,110,180,0.5));
+}
+
+.subtitle {
+  font-family:'Share Tech Mono', monospace;
+  font-size:.78rem;
+  letter-spacing:.12em;
+  color:var(--muted);
+}
+
+/* — heart tag — */
+.love-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'Share Tech Mono', monospace;
+  font-size:.62rem;
+  letter-spacing:.16em;
+  color:var(--pink);
+  border:1px solid rgba(255,110,180,0.3);
+  padding:5px 14px;
+  border-radius:2px;
+  margin-bottom:32px;
+  background:rgba(255,110,180,0.06);
+}
+.love-tag .dot {
+  width:5px; height:5px;
+  background:var(--pink);
+  border-radius:50%;
+  box-shadow:0 0 8px var(--pink);
+  animation: blink 1.5s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+/* — divider — */
+.divider {
+  display:flex; align-items:center; gap:12px;
+  margin:34px 0;
+}
+.divider-line {
+  flex:1; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,110,180,0.3), transparent);
+}
+.divider-icon {
+  font-family:'Share Tech Mono', monospace;
+  font-size:.65rem;
+  color:var(--pink);
+  letter-spacing:.1em;
+  text-shadow:0 0 10px var(--pink);
+}
+
+/* — body text — */
+p {
+  font-size:1.12rem;
+  font-weight:400;
+  line-height:2;
+  color:var(--text);
+  margin-bottom:22px;
+  opacity:.9;
+  letter-spacing:.015em;
+}
+
+/* — quote — */
+.quote {
+  margin:30px 0;
+  padding:22px 28px;
+  border-left:2px solid var(--pink);
+  background:rgba(255,110,180,0.05);
+  border-radius:0 6px 6px 0;
+  position:relative;
+}
+.quote::before {
+  content:'';
+  position:absolute; top:0; left:0;
+  width:100%; height:100%;
+  background:linear-gradient(135deg, rgba(255,110,180,0.04) 0%, transparent 60%);
+  border-radius:0 6px 6px 0;
+}
+.quote p {
+  font-style:italic;
+  color:#e0c8f8;
+  font-size:1.05rem;
+  margin:0;
+  line-height:1.9;
+  position:relative;
+}
+
+/* — signature — */
+.signature {
+  margin-top:52px;
+  display:flex; align-items:center; gap:16px;
+}
+.sig-line {
+  flex:1; height:1px;
+  background:linear-gradient(90deg, rgba(255,110,180,0.35), transparent);
+}
+.sig-text {
+  font-family:'Orbitron', monospace;
+  font-size:1rem;
+  font-weight:700;
+  color:var(--pink);
+  letter-spacing:.12em;
+  text-shadow:0 0 20px rgba(255,110,180,0.7);
+}
+.sig-cursor {
+  display:inline-block;
+  width:2px; height:1em;
+  background:var(--pink);
+  margin-left:4px;
+  vertical-align:middle;
+  animation:blink 1s step-end infinite;
+}
+
+/* stagger in */
+.stagger { animation:staggerIn .7s ease both; }
+.stagger:nth-child(1){animation-delay:.1s;}
+.stagger:nth-child(2){animation-delay:.2s;}
+.stagger:nth-child(3){animation-delay:.3s;}
+.stagger:nth-child(4){animation-delay:.4s;}
+.stagger:nth-child(5){animation-delay:.5s;}
+.stagger:nth-child(6){animation-delay:.6s;}
+.stagger:nth-child(7){animation-delay:.7s;}
+.stagger:nth-child(8){animation-delay:.8s;}
+.stagger:nth-child(9){animation-delay:.9s;}
+.stagger:nth-child(10){animation-delay:1s;}
+@keyframes staggerIn {
+  from { opacity:0; transform:translateX(-10px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:rgba(255,110,180,0.4); border-radius:2px; }
+
+@media(max-width:600px) {
+  .card { padding:36px 24px 32px; }
+  h1 { font-size:2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- floating hearts -->
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+  <div class="bracket bracket--tl"></div>
+  <div class="bracket bracket--tr"></div>
+  <div class="bracket bracket--bl"></div>
+  <div class="bracket bracket--br"></div>
+
+  <div class="header">
+    <div class="sys-line">TRANSMISSION ▸ FROM THE HEART ▸ FOR YOU</div>
+    <h1>Dear Gungun</h1>
+    <div class="subtitle">// a letter i should have written much earlier</div>
+  </div>
+
+  <div style="text-align:center">
+    <div class="love-tag"><span class="dot"></span>HONEST &amp; SINCERE — WITH LOVE</div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon">♡</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="body-content">
+    <p class="stagger">
+      I don't know whether you'll read this completely or not,
+      but I felt that I owed you an honest apology.
+    </p>
+    <p class="stagger">
+      Over the last two years, I came and went from your life more times than I should have.
+      I blocked you, unblocked you, disappeared, returned, and probably left you wondering why.
+    </p>
+    <p class="stagger">
+      At that time, I convinced myself that I was doing the right thing.
+      Maybe I thought distance would protect both of us.
+      Maybe I believed that ending things was easier than dealing with everything honestly.
+    </p>
+    <p class="stagger">
+      But regardless of my intentions, I now understand that my actions may have caused confusion, disappointment, or hurt.
+      And for that, I am genuinely sorry.
+    </p>
+
+    <div class="quote stagger">
+      <p>
+        I am not writing this because I expect anything from you.
+        Not a reply. Not forgiveness. Not another chance.
+        Only because some apologies deserve to be said properly.
+      </p>
+    </div>
+
+    <p class="stagger">
+      There is one thing I have always appreciated:
+      despite everything, you showed kindness far more times than I deserved.
+      And I never thanked you enough for that.
+    </p>
+    <p class="stagger">
+      Thank you for the conversations.
+      Thank you for the memories.
+      Thank you for the patience.
+      And thank you for every moment where you chose understanding over anger.
+    </p>
+    <p class="stagger">
+      I cannot change the past.
+      I cannot undo the mistakes I made.
+      But I can acknowledge them honestly.
+    </p>
+    <p class="stagger">
+      If trust has been broken, I understand that it cannot be rebuilt through words alone.
+      And if you choose to keep your distance, I will respect that completely.
+    </p>
+    <p class="stagger">
+      I simply didn't want another year to pass without saying what I should have said long ago:
+      I'm sorry. Truly and sincerely sorry.
+    </p>
+
+    <div class="quote stagger">
+      <p>No expectations. No pressure. Just honesty.</p>
+    </div>
+
+    <div class="signature">
+      <div class="sig-line"></div>
+      <div class="sig-text">— YASH<span class="sig-cursor"></span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// floating hearts
+const container = document.getElementById('hearts');
+const emojis = ['♡','♡','♡','✦','·','♡'];
+for(let i = 0; i < 18; i++){
+  const el = document.createElement('span');
+  el.className = 'heart';
+  el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left = Math.random()*100 + 'vw';
+  el.style.bottom = '-20px';
+  el.style.fontSize = (0.6 + Math.random()*0.8) + 'rem';
+  el.style.color = Math.random()>.5 ? '#ff6eb4' : '#c084fc';
+  el.style.animationDuration = (8 + Math.random()*12) + 's';
+  el.style.animationDelay = (Math.random()*14) + 's';
+  container.appendChild(el);
+}
+</script>
+</body>
+</html>
